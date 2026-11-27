@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>riccord: agree what success looks like</title>
+<meta name="description" content="riccord is the proof-of-concept workspace where security vendors and their customers agree the use cases, record every result with evidence, and sign off the technical win.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  confident, plain, for sales leaders who live in POCs
+   IDEA   the signed evaluation record: proof laid out like a dossier
+   PICTURE the real product, framed on obsidian, with the interlocking rings behind
+   COLOUR obsidian ground, chalk ink, Rosso Corsa only on the rings and the call to action
+   TYPE   IBM Plex Sans, the product's own face; LAYOUT long single page, bands to the edge */
+:root{color-scheme:dark;--bg:#0d0d0f;--surf:#17171a;--raise:#222226;--line:#2a2a2f;--ink:#f2f2ef;--muted:#a3a3aa;--red:#e0161b;--red-h:#b80000;--wine:#7a0f14}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(56px,8vw,112px) 0;border-top:1px solid var(--line)}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;font-weight:700;letter-spacing:-.015em}
+h1{font-size:clamp(40px,6.2vw,76px)}
+h2{font-size:clamp(30px,3.8vw,46px)}
+h3{font-size:19px;line-height:1.3;letter-spacing:0}
+p{margin:0}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:40em}
+.label{display:block;color:var(--muted);font-weight:600;font-size:15px;margin-bottom:12px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-family:inherit;font-weight:600;font-size:16px;line-height:1;text-decoration:none;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--raise)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}.btn.primary:hover{background:var(--red-h)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ic{display:inline-grid;place-items:center;width:46px;height:46px;flex:none;border-radius:50%;background:var(--raise);border:1px solid var(--line)}
+.ic svg{width:21px;height:21px}
+.frame{border:1px solid #3a3a40;border-radius:14px;overflow:hidden;background:var(--surf);box-shadow:0 30px 80px -30px #000}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:rgba(13,13,15,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:28px;min-height:68px}
+nav .logo img{height:26px;width:auto}
+nav .links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+nav .links a{text-decoration:none;color:var(--muted)}nav .links a:hover{color:var(--ink)}
+nav .btn{min-height:42px;font-size:15px}
+@media(max-width:820px){nav .links{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{padding:clamp(56px,9vw,120px) 0 0;position:relative;overflow:hidden}
+.hero h1{max-width:13em}
+.red{color:var(--red)}
+.hero h1 .red{display:block}
+.hero .lede{margin-top:24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.stage{position:relative;margin-top:clamp(48px,7vw,84px)}
+.stage .rings{position:absolute;width:min(62vw,680px);right:-9%;top:-17%;pointer-events:none}
+.stage .frame{position:relative;border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom:0}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.hero .note{position:absolute;right:max(5vw,18px);bottom:10px;background:rgba(13,13,15,.8);padding:2px 8px;border-radius:6px}
+
+/* problem */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:28px}
+.card h3{margin:22px 0 10px}
+.card p{color:var(--muted);font-size:16px}
+.punch{margin-top:36px;font-size:clamp(19px,1.8vw,23px);font-weight:500;max-width:36em}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:52px;position:relative}
+.steps::before{content:"";position:absolute;left:23px;right:12%;top:23px;height:1px;background:var(--line)}
+.step{position:relative}
+.step .ic{background:var(--bg);width:48px;height:48px}
+.step h3{font-size:26px;margin:22px 0 10px}
+.step p{color:var(--muted);font-size:16px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before{left:23px;right:auto;top:24px;bottom:24px;width:1px;height:auto}.step{padding-left:72px}.step .ic{position:absolute;left:0;top:0}.step h3{margin-top:6px}}
+
+/* features */
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(32px,5vw,72px);align-items:center}
+.feature.tall{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.feature.tall .shot{order:2;max-width:400px;justify-self:center;width:100%}
+.feature h2{margin-bottom:30px}
+.points{display:grid;gap:26px;list-style:none;margin:0;padding:0}
+.points li{display:flex;gap:18px}
+.points h3{font-size:18px;margin:2px 0 4px}
+.points p{color:var(--muted);font-size:16px}
+.feature.tall .points{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 28px}
+.feature.tall .points li{flex-direction:column;gap:14px}
+@media(max-width:900px){.feature,.feature.tall{grid-template-columns:minmax(0,1fr)}.feature.tall .shot{order:0}.feature .shot{order:-1}}
+@media(max-width:560px){.feature.tall .points{grid-template-columns:minmax(0,1fr)}}
+
+/* pipeline */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.kpi{display:flex;gap:16px;align-items:flex-start}
+.kpi b{display:block;font-weight:600}
+.kpi span{color:var(--muted);font-size:15px}
+@media(max-width:760px){.kpis{grid-template-columns:minmax(0,1fr)}}
+
+/* reports */
+.reports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:48px}
+.reports figure{margin:0}
+.reports img{border-radius:8px;border:1px solid #3a3a40}
+.reports figcaption{margin-top:16px}
+.reports figcaption b{display:block;font-weight:600}
+.reports figcaption span{color:var(--muted);font-size:15px}
+@media(max-width:760px){.reports{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:8px}.reports figure{flex:0 0 78%;scroll-snap-align:start}}
+
+/* compare */
+table{width:100%;border-collapse:collapse;margin-top:44px;font-size:17px}
+th,td{text-align:left;padding:18px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:14px;font-weight:600;color:var(--muted);background:var(--surf)}
+thead th:last-child{color:var(--ink)}
+tbody th{font-weight:600}
+td.then{color:var(--muted)}
+td.now{font-weight:600}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}.stack th,.stack td{border:0;padding:3px 0}.stack td{display:flow-root;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-weight:400;font-size:13px}}
+
+/* trust */
+.grid3.trust .card{padding:24px}
+.grid3.trust h3{font-size:17px;margin:18px 0 6px}
+.soon{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;color:var(--muted);vertical-align:2px}
+
+/* demo */
+.demo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:start}
+.demo .rings{width:180px;margin-bottom:28px}
+.demo ol{margin:28px 0 0;padding-left:20px;color:var(--muted)}
+.demo ol li{margin-bottom:8px}.demo ol b{color:var(--ink);font-weight:600}
+form{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3vw,34px);display:grid;gap:18px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:grid;gap:7px;font-size:15px;font-weight:500}
+input,select,textarea{font-family:inherit;font-size:16px;line-height:1.4;color:var(--ink);background:#121215;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#6e6e75}
+.err{color:#ff8a85;font-size:14px;min-height:0}
+.done{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:18px;display:none}
+.done.show{display:block}
+@media(max-width:860px){.demo{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+footer img{height:22px;width:auto}
+footer .end{margin-left:auto}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Main">
+  <a class="logo" href="#top" aria-label="riccord home"><img src="img/logo.svg" alt="riccord" width="226" height="42"></a>
+  <div class="links"><a href="#how">How it works</a><a href="#sales-cycle">Why riccord</a><a href="#reports">Reports</a><a href="#security">Security</a></div>
+  <a class="btn primary" href="#demo">Request a demo</a>
+</nav></div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <h1>Agree what success looks like. <span class="red">Record the proof.</span></h1>
+  <p class="lede">riccord is the proof-of-concept workspace where security vendors and their customers agree the use cases, record every result with evidence, and sign off the technical win.</p>
+  <div class="cta"><a class="btn primary" href="#demo">Request a demo <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a class="btn" href="#how">See how it works</a></div>
+  <div class="stage">
+    <img class="rings" src="img/symbol.svg" alt="" width="50" height="34">
+    <div class="frame"><img src="img/dashboard.webp" width="1600" height="1000" alt="The riccord dashboard: 58% pass rate across live projects, results over time and the items that need attention" fetchpriority="high"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <span class="label">The problem</span>
+  <h2>Technical evaluations stall in the gaps</h2>
+  <div class="grid3"><div class="card"><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M8 13h2"></path><path d="M14 13h2"></path><path d="M8 17h2"></path><path d="M14 17h2"></path></svg></span><h3>Success is never written down</h3><p>Use cases and success criteria live in spreadsheets, decks and email threads. Each side remembers a different version.</p></div><div class="card"><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M22 10.5V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h12.5"></path><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path><path d="M20 14v4"></path><path d="M20 22v.01"></path></svg></span><h3>Status costs meetings</h3><p>Every update is a call or a chase. The POC drifts while people wait for answers, and the close date slips with it.</p></div><div class="card"><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M9 10h.01"></path><path d="M15 10h.01"></path><path d="M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"></path></svg></span><h3>Failures disappear</h3><p>When a test fails, the reason lives in one engineer's head. The same gaps come back in the next deal.</p></div></div>
+  <p class="punch">The result: longer POCs, slipping close dates and technical wins nobody can prove.</p>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <span class="label">How it works</span>
+  <h2>From first call to signed result in four steps</h2>
+  <div class="steps"><div class="step"><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg></span><h3>Agree</h3><p>Pick use cases from your library or import a file. Agree the success criteria with the customer before testing starts.</p></div><div class="step"><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"></path><path d="M8.5 2h7"></path><path d="M7 16h10"></path></svg></span><h3>Test</h3><p>Record each result as it happens: pass, partial, fail, or pass on the roadmap.</p></div><div class="step"><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg></span><h3>Prove</h3><p>Attach screenshots, logs and PDFs, and say what you saw and why it passed or failed.</p></div><div class="step"><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M12 20h9"></path><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"></path></svg></span><h3>Sign off</h3><p>Export a PDF report with an acceptance page both sides sign.</p></div></div>
+</div></section>
+
+<section class="band" id="sales-cycle"><div class="wrap feature">
+  <div><span class="label">Shorten the sales cycle</span><h2>Start the POC on day one, not week three</h2>
+    <ul class="points"><li><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="m16 6 4 14"></path><path d="M12 6v14"></path><path d="M8 8v12"></path><path d="M4 4v16"></path></svg></span><div><h3>Start from proven use cases</h3><p>Import tested use cases from your library or a CSV in minutes. Each POC gets its own copy to tailor.</p></div></li><li><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg></span><div><h3>One live view for both sides</h3><p>Customers see and update their own use cases. No status decks, no chasing.</p></div></li><li><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"></path><path d="M4 6h.01"></path><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"></path><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"></path><path d="M12 18h.01"></path><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"></path><circle cx="12" cy="12" r="2"></circle><path d="m13.41 10.59 5.66-5.66"></path></svg></span><div><h3>Spot drift early</h3><p>Needs attention lists every fail and open high-priority item across all live POCs.</p></div></li></ul></div>
+  <div class="shot"><div class="frame"><img src="img/project.webp" width="1600" height="1000" alt="A riccord project: 58% pass rate across 12 use cases, with the use case list below" loading="lazy"></div></div>
+</div></section>
+<section class="band" id="technical-win"><div class="wrap feature tall">
+  <div><span class="label">Get to the technical win faster</span><h2>Turn “looks good” into a signed result</h2>
+    <ul class="points"><li><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg></span><div><h3>The finish line is agreed</h3><p>Success criteria are written down before testing starts, so a pass means the same thing to both sides.</p></div></li><li><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg></span><div><h3>Evidence as you test</h3><p>Screenshots, logs, PDFs and comments sit on the use case they prove, stamped with the result at that moment.</p></div></li><li><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><polyline points="16 11 18 13 22 9"></polyline></svg></span><div><h3>The customer is the witness</h3><p>Customer users comment in the same thread, so their agreement is recorded, not remembered.</p></div></li><li><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="m9 15 2 2 4-4"></path></svg></span><div><h3>Sign-off in one click</h3><p>Export a PDF or Excel report with every result, the evidence and an acceptance page to sign.</p></div></li></ul></div>
+  <div class="shot"><div class="frame"><img src="img/evidence.webp" width="760" height="1272" alt="Evidence and comments on a passed use case, with an attached incident screenshot" loading="lazy"></div></div>
+</div></section>
+<section class="band" id="failures"><div class="wrap feature">
+  <div><span class="label">Record process failures</span><h2>Every fail becomes a lesson, not a rumour</h2>
+    <ul class="points"><li><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg></span><div><h3>The reason, captured at the time</h3><p>Every comment and file stores the result it was written against, so the story survives the deal.</p></div></li><li><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></span><div><h3>Roadmap gaps tracked apart</h3><p>“Pass - Roadmap” separates what the product does today from what it will do, ready for product teams.</p></div></li><li><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg></span><div><h3>Repeat gaps are visible</h3><p>Fails from every live POC appear in one list, so you fix the process or the product before the next deal.</p></div></li></ul></div>
+  <div class="shot"><div class="frame"><img src="img/fail-record.webp" width="900" height="675" alt="A failed use case with a comment giving the root cause and the workaround" loading="lazy"></div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <span class="label">Pipeline visibility</span>
+  <h2>Every POC in your pipeline on one screen</h2>
+  <p class="lede" style="margin-top:20px">Sales leaders see which deals are on track for a technical win, and which are not, without asking anyone for an update.</p>
+  <div class="frame" style="margin-top:40px"><img src="img/pipeline.webp" width="1600" height="632" alt="Pass rate over time across live POCs, beside the list of failed and high-priority items" loading="lazy"></div>
+  <div class="kpis">
+    <div class="kpi"><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></span><div><b>Pass rate over time</b><span>Across every live POC, or one customer.</span></div></div>
+    <div class="kpi"><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg></span><div><b>Results mix</b><span>Pass, partial, fail, roadmap and open, side by side.</span></div></div>
+    <div class="kpi"><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg></span><div><b>Needs attention</b><span>Fails and open high-priority items, linked to the project.</span></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="reports"><div class="wrap">
+  <span class="label">Customer-ready reports</span>
+  <h2>The proof, packaged in one click</h2>
+  <p class="lede" style="margin-top:20px">Export a PDF or Excel report: the summary, every use case with its criteria, comments and evidence, and an acceptance page for both organisations to sign.</p>
+  <div class="reports"><figure><img src="img/report-summary.webp" width="700" height="990" alt="riccord PDF report page: Summary and results" loading="lazy"><figcaption><b>Summary and results</b><span>Pass rate, results mix and results over time.</span></figcaption></figure><figure><img src="img/report-evidence.webp" width="700" height="990" alt="riccord PDF report page: Evidence and comments" loading="lazy"><figcaption><b>Evidence and comments</b><span>Every use case with its criteria and its proof.</span></figcaption></figure><figure><img src="img/report-acceptance.webp" width="700" height="990" alt="riccord PDF report page: Acceptance" loading="lazy"><figcaption><b>Acceptance</b><span>A sign-off page for both organisations.</span></figcaption></figure></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <span class="label">What changes</span>
+  <h2>What changes for your team</h2>
+  <table class="stack"><thead><tr><th scope="col"><span class="sr">Area</span></th><th scope="col">Today</th><th scope="col">With riccord</th></tr></thead>
+  <tbody><tr><th scope="row">Success criteria</th><td class="then" data-l="Today">A spreadsheet on version six</td><td class="now" data-l="With riccord">One agreed list per project</td></tr><tr><th scope="row">Status</th><td class="then" data-l="Today">Calls and email chases</td><td class="now" data-l="With riccord">Live for vendor and customer</td></tr><tr><th scope="row">Evidence</th><td class="then" data-l="Today">Screenshots in inboxes</td><td class="now" data-l="With riccord">Attached to the use case it proves</td></tr><tr><th scope="row">Failures</th><td class="then" data-l="Today">Forgotten after the deal</td><td class="now" data-l="With riccord">Recorded with the reason and the fix</td></tr><tr><th scope="row">Sign-off</th><td class="then" data-l="Today">A “looks good” email</td><td class="now" data-l="With riccord">A signed acceptance report</td></tr></tbody></table>
+</div></section>
+
+<section class="band" id="security"><div class="wrap">
+  <span class="label">Trust</span>
+  <h2>Built for security buyers</h2>
+  <div class="grid3 trust"><div class="card"><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></svg></span><h3>Entra ID single sign-on</h3><p class="muted">Staff and customers sign in with Microsoft Entra ID.</p></div><div class="card"><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><polyline points="16 11 18 13 22 9"></polyline></svg></span><h3>No access by default</h3><p class="muted">A valid login grants nothing until a user is given a role.</p></div><div class="card"><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg></span><h3>Scoped customer access</h3><p class="muted">Customer users see only the projects they are given.</p></div><div class="card"><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></span><h3>Protected and audited</h3><p class="muted">CSRF checks on every write and audit events on access.</p></div><div class="card"><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span><h3>Private evidence</h3><p class="muted">Files are checked on upload and never served from a public path.</p></div><div class="card"><span class="ic"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"></path><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path><path d="M19 16v6"></path><path d="M16 19h6"></path></svg></span><h3>Invite-only customers<span class="soon">Coming soon</span></h3><p class="muted">Customers join by Entra B2B invitation.</p></div></div>
+</div></section>
+
+<section class="band" id="demo"><div class="wrap demo">
+  <div>
+    <img class="rings" src="img/symbol.svg" alt="" width="50" height="34">
+    <span class="label">Next step</span>
+    <h2>Run your next POC in riccord</h2>
+    <ol>
+      <li><b>A 30-minute demo.</b> See a live POC from use case library to signed report.</li>
+      <li><b>Load your library.</b> Import the use cases your team already runs, from CSV or JSON.</li>
+      <li><b>Run one live POC.</b> Share a project with one customer and measure the difference.</li>
+    </ol>
+  </div>
+  <form id="demoForm" novalidate>
+    <div class="row">
+      <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label for="f-email">Work email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+    </div>
+    <div class="row">
+      <label for="f-company">Company<input id="f-company" name="company" autocomplete="organization" required></label>
+      <label for="f-role">Role<select id="f-role" name="role">
+        <option>Sales leader</option><option>Sales engineering manager</option><option>Sales engineer</option><option>Customer evaluating a product</option><option>Other</option>
+      </select></label>
+    </div>
+    <label for="f-msg"><span>What are you evaluating, and when? <span class="muted">(optional)</span></span><textarea id="f-msg" name="message" placeholder="For example: three DLP POCs starting in January"></textarea></label>
+    <p class="err" id="f-err" role="alert"></p>
+    <div><button class="btn primary" type="submit">Request a demo <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div>
+    <div class="done" id="f-done" role="status"></div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <img src="img/logo.svg" alt="riccord" width="226" height="42">
+  <span>Agree what success looks like. <span class="red">Record the proof.</span></span>
+  <span class="end">&copy; 2026 MDH Consulting</span>
+</div></footer>
+
+<script>
+{
+  // Where the demo form sends. Leave empty until a form service or API is chosen;
+  // set it to a URL that accepts a JSON POST and the form will use it.
+  const DEMO_ENDPOINT = "";
+  const form = document.getElementById("demoForm");
+  const err = document.getElementById("f-err");
+  const done = document.getElementById("f-done");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    const missing = [["name", "your name"], ["email", "your work email"], ["company", "your company"]].filter(([k]) => !String(data[k] || "").trim());
+    if (missing.length) { err.textContent = "Please add " + missing.map((m) => m[1]).join(", ") + "."; form.elements[missing[0][0]].focus(); return; }
+    if (!form.elements.email.checkValidity()) { err.textContent = "Please check the email address."; form.elements.email.focus(); return; }
+    err.textContent = "";
+    const first = String(data.name).trim().split(/\s+/)[0];
+    if (!DEMO_ENDPOINT) {
+      done.textContent = "Thanks, " + first + ". This preview isn't connected to an inbox yet, so your request was not sent.";
+      done.classList.add("show");
+      return;
+    }
+    try {
+      const r = await fetch(DEMO_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      if (!r.ok) throw new Error(r.status);
+      form.reset();
+      done.textContent = "Thanks, " + first + ". We'll be in touch to arrange your demo.";
+    } catch (x) {
+      done.textContent = "Sorry, that didn't send. Please try again in a moment.";
+    }
+    done.classList.add("show");
+  });
+}
+</script>
+</body>
+</html>
