@@ -34,6 +34,7 @@ p{margin:0}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-family:inherit;font-weight:600;font-size:16px;line-height:1;text-decoration:none;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer}
 .btn:hover{background:var(--raise)}
 .btn.primary{background:var(--red);border-color:var(--red);color:#fff}.btn.primary:hover{background:var(--red-h)}
+.btn:disabled{opacity:.6;cursor:progress}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .ic{display:inline-grid;place-items:center;width:46px;height:46px;flex:none;border-radius:50%;background:var(--raise);border:1px solid var(--line)}
 .ic svg{width:21px;height:21px}
@@ -137,6 +138,7 @@ input::placeholder,textarea::placeholder{color:#6e6e75}
 .err{color:#ff8a85;font-size:14px;min-height:0}
 .done{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:18px;display:none}
 .done.show{display:block}
+.done.ok{border-color:#2f6b4c}.done.bad{border-color:#7a0f14}
 @media(max-width:860px){.demo{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -237,7 +239,7 @@ footer .end{margin-left:auto;text-decoration:none}footer a:hover{color:var(--ink
       <li><b>Load your library.</b> Import the use cases your team already runs, from CSV or JSON.</li>
       <li><b>Run one live POC.</b> Share a project with one customer and measure the difference.</li>
     </ol>
-    <p class="contact">Prefer email? Write to <a href="mailto:elliot.holmes@mdhconsulting.co.uk">sales@riccord.co.u</a></p>
+    <p class="contact">Prefer email? Write to <a href="mailto:sales@riccord.co.uk">sales@riccord.co.uk</a></p>
   </div>
   <form id="demoForm" novalidate>
     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -262,7 +264,7 @@ footer .end{margin-left:auto;text-decoration:none}footer a:hover{color:var(--ink
 <footer><div class="wrap">
   <img src="img/logo.svg" alt="riccord" width="226" height="42">
   <span>Agree what success looks like. <span class="red">Record the proof.</span></span>
-  <a class="end" href="mailto:elliot.holmes@mdhconsulting.co.uk">sales@riccord.co.uk</a>
+  <a class="end" href="mailto:sales@riccord.co.uk">sales@riccord.co.uk</a>
   <span>&copy; 2026 MDH Consulting</span>
 </div></footer>
 
@@ -271,7 +273,7 @@ footer .end{margin-left:auto;text-decoration:none}footer a:hover{color:var(--ink
   // Demo requests go to sales@riccord.co.uk through FormSubmit (formsubmit.co).
   // The first request triggers a one-time activation email to that address.
   // Set to "" to switch sending off.
-  const DEMO_ENDPOINT = "https://formsubmit.co/ajax/elliot.holmes@mdhconsulting.co.uk";
+  const DEMO_ENDPOINT = "https://formsubmit.co/ajax/sales@riccord.co.uk";
   const send = document.getElementById("f-send");
   const form = document.getElementById("demoForm");
   const err = document.getElementById("f-err");
@@ -289,24 +291,43 @@ footer .end{margin-left:auto;text-decoration:none}footer a:hover{color:var(--ink
       done.classList.add("show");
       return;
     }
+    const label = send.innerHTML;
     send.disabled = true;
-    done.classList.remove("show");
+    send.textContent = "Sending…";
+    done.className = "done";
+    const show = (text, kind) => {
+      done.textContent = text;
+      done.className = "done show " + kind;
+      done.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    };
     const payload = Object.assign({}, data, {
       _subject: "riccord demo request: " + String(data.company).trim(),
       _template: "table",
       _captcha: "false",
     });
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 20000);
     try {
-      const r = await fetch(DEMO_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
+      const r = await fetch(DEMO_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload), signal: ctrl.signal });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status);
-      form.reset();
-      done.textContent = "Thanks, " + first + ". We'll be in touch to arrange your demo.";
+      if (/activat/i.test(String(j.message || ""))) {
+        // FormSubmit has not been activated yet: it has emailed sales@riccord.co.uk an activation link.
+        console.warn("FormSubmit:", j.message);
+        show("Thanks, " + first + ". This form is being switched on, so your request was not delivered yet. Please email sales@riccord.co.uk instead.", "bad");
+      } else if (!r.ok || String(j.success) === "false") {
+        throw new Error(j.message || "HTTP " + r.status);
+      } else {
+        form.reset();
+        show("Thanks, " + first + ". Your request is on its way, and we'll be in touch to arrange your demo.", "ok");
+      }
     } catch (x) {
-      done.textContent = "Sorry, that didn't send. Please try again, or email elliot.holmes@mdhconsulting.co.uk.";
+      console.error("Demo form:", x);
+      show("Sorry, that didn't send. Please try again, or email sales@riccord.co.uk.", "bad");
+    } finally {
+      clearTimeout(timer);
+      send.disabled = false;
+      send.innerHTML = label;
     }
-    send.disabled = false;
-    done.classList.add("show");
   });
 }
 </script>
