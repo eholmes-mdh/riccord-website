@@ -143,7 +143,9 @@ input::placeholder,textarea::placeholder{color:#6e6e75}
 footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
 footer img{height:22px;width:auto}
-footer .end{margin-left:auto}
+footer .end{margin-left:auto;text-decoration:none}footer a:hover{color:var(--ink)}
+.contact{margin-top:28px;color:var(--muted)}.contact a{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 </style>
 </head>
 <body>
@@ -235,8 +237,10 @@ footer .end{margin-left:auto}
       <li><b>Load your library.</b> Import the use cases your team already runs, from CSV or JSON.</li>
       <li><b>Run one live POC.</b> Share a project with one customer and measure the difference.</li>
     </ol>
+    <p class="contact">Prefer email? Write to <a href="mailto:sales@riccord.co.uk">sales@riccord.co.uk</a></p>
   </div>
   <form id="demoForm" novalidate>
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="row">
       <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
       <label for="f-email">Work email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
@@ -249,7 +253,7 @@ footer .end{margin-left:auto}
     </div>
     <label for="f-msg"><span>What are you evaluating, and when? <span class="muted">(optional)</span></span><textarea id="f-msg" name="message" placeholder="For example: three DLP POCs starting in January"></textarea></label>
     <p class="err" id="f-err" role="alert"></p>
-    <div><button class="btn primary" type="submit">Request a demo <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div>
+    <div><button class="btn primary" type="submit" id="f-send">Request a demo <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div>
     <div class="done" id="f-done" role="status"></div>
   </form>
 </div></section>
@@ -258,14 +262,17 @@ footer .end{margin-left:auto}
 <footer><div class="wrap">
   <img src="img/logo.svg" alt="riccord" width="226" height="42">
   <span>Agree what success looks like. <span class="red">Record the proof.</span></span>
-  <span class="end">&copy; 2026 MDH Consulting</span>
+  <a class="end" href="mailto:sales@riccord.co.uk">sales@riccord.co.uk</a>
+  <span>&copy; 2026 MDH Consulting</span>
 </div></footer>
 
 <script>
 {
-  // Where the demo form sends. Leave empty until a form service or API is chosen;
-  // set it to a URL that accepts a JSON POST and the form will use it.
-  const DEMO_ENDPOINT = "";
+  // Demo requests go to sales@riccord.co.uk through FormSubmit (formsubmit.co).
+  // The first request triggers a one-time activation email to that address.
+  // Set to "" to switch sending off.
+  const DEMO_ENDPOINT = "https://formsubmit.co/ajax/sales@riccord.co.uk";
+  const send = document.getElementById("f-send");
   const form = document.getElementById("demoForm");
   const err = document.getElementById("f-err");
   const done = document.getElementById("f-done");
@@ -282,14 +289,23 @@ footer .end{margin-left:auto}
       done.classList.add("show");
       return;
     }
+    send.disabled = true;
+    done.classList.remove("show");
+    const payload = Object.assign({}, data, {
+      _subject: "riccord demo request: " + String(data.company).trim(),
+      _template: "table",
+      _captcha: "false",
+    });
     try {
-      const r = await fetch(DEMO_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-      if (!r.ok) throw new Error(r.status);
+      const r = await fetch(DEMO_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status);
       form.reset();
       done.textContent = "Thanks, " + first + ". We'll be in touch to arrange your demo.";
     } catch (x) {
-      done.textContent = "Sorry, that didn't send. Please try again in a moment.";
+      done.textContent = "Sorry, that didn't send. Please try again, or email sales@riccord.co.uk.";
     }
+    send.disabled = false;
     done.classList.add("show");
   });
 }
